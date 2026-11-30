@@ -27,7 +27,7 @@ public class TarefaController {
         return ResponseEntity.ok(service.buscarTarefa(id));
     }
 
-    @DeleteMapping("/{id}")
+    @DeleteMapping("/id={id}")
     public ResponseEntity<Void> removerTarefa(@PathVariable Long id){
         service.deletarTarefa(id);
         return ResponseEntity.noContent().build();
@@ -39,12 +39,7 @@ public class TarefaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<Tarefa>> listarTarefa(){
-        return ResponseEntity.ok(service.listarTodos());
-    }
-
-    @GetMapping("/{email}")
-    public ResponseEntity<List<Tarefa>> buscarTarefaPorEmail(@PathVariable String email){
-        return ResponseEntity.ok(service.listarTodasTarefasPorEmail(email));
+    public ResponseEntity<List<Tarefa>> listarTarefas(@RequestParam(required = false) String email) {
+        return ResponseEntity.ok(service.listarTarefas(email));
     }
 }

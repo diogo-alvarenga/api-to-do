@@ -38,12 +38,13 @@ public class TarefaService {
         repository.deleteById(id);
     }
 
-    public List<Tarefa> listarTodos(){
-        return repository.findAll();
-    }
-
-    public List<Tarefa> listarTodasTarefasPorEmail(String email){
-        if(!usuarioRepository.existsByEmail(email)) throw new UsuarioNaoEncontradoException();
+    public List<Tarefa> listarTarefas(String email) {
+        if (email == null || email.isBlank()) {
+            return repository.findAll();
+        }
+        if (!usuarioRepository.existsByEmail(email)) {
+            throw new UsuarioNaoEncontradoException();
+        }
         return repository.findAllByUsuarioEmail(email);
     }
 
