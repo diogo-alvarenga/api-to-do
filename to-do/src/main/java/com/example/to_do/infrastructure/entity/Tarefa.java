@@ -28,9 +28,11 @@ public class Tarefa {
     @Column(name="descricao", nullable = false)
     private String descricao;
 
+    @Builder.Default
     @Column(name="adicionadoEm", nullable = false)
     private LocalDateTime adicionadoEm = LocalDateTime.now();
 
+    @Builder.Default
     @Column(name="atualizadoEm", nullable = false)
     private LocalDateTime atualizadoEm = LocalDateTime.now();
 

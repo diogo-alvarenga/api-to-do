@@ -2,6 +2,7 @@ package com.example.to_do.controller;
 
 import com.example.to_do.business.TarefaService;
 import com.example.to_do.dto.TarefaAtualizacaoDTO;
+import com.example.to_do.dto.TarefaEntradaDTO;
 import com.example.to_do.infrastructure.entity.Tarefa;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -18,8 +19,8 @@ public class TarefaController {
     private final TarefaService service;
 
     @PostMapping
-    public ResponseEntity<Tarefa> adicionarTarefa(@Valid @RequestBody Tarefa tarefa){
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.adicionarTarefa(tarefa));
+    public ResponseEntity<Tarefa> adicionarTarefa(@Valid @RequestBody TarefaEntradaDTO dto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.adicionarTarefa(dto));
     }
 
     @GetMapping("/{id}")

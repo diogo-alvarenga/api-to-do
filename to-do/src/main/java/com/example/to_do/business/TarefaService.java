@@ -1,9 +1,11 @@
 package com.example.to_do.business;
 
 import com.example.to_do.dto.TarefaAtualizacaoDTO;
+import com.example.to_do.dto.TarefaEntradaDTO;
 import com.example.to_do.exception.TarefaInexistenteException;
 import com.example.to_do.exception.UsuarioNaoEncontradoException;
 import com.example.to_do.infrastructure.entity.Tarefa;
+import com.example.to_do.infrastructure.entity.Usuario;
 import com.example.to_do.infrastructure.repository.TarefaRepository;
 import com.example.to_do.infrastructure.repository.UsuarioRepository;
 import com.example.to_do.mapper.TarefaMapper;
@@ -19,9 +21,10 @@ public class TarefaService {
     private final TarefaRepository repository;
     private final UsuarioRepository usuarioRepository;
 
-    public Tarefa adicionarTarefa(Tarefa tarefa){
-        if(!usuarioRepository.existsByEmail(tarefa.getEmailUsuario())) throw new UsuarioNaoEncontradoException();
-        return repository.saveAndFlush(tarefa);
+    public Tarefa adicionarTarefa(TarefaEntradaDTO dto) {
+        Usuario usuario = usuarioRepository.findByEmail(dto.emailUsuario())
+                .orElseThrow(UsuarioNaoEncontradoException::new);
+        return repository.saveAndFlush(TarefaMapper.toEntity(dto, usuario));
     }
 
     public Tarefa atualizarTarefa(TarefaAtualizacaoDTO tarefaAtl){
